@@ -1,0 +1,97 @@
+﻿@page "/register"
+@rendermode InteractiveServer
+@using System.ComponentModel.DataAnnotations
+
+<div style="max-width:480px; margin:40px auto; font-family:Segoe UI, sans-serif;">
+
+    <h3>Contact Form</h3>
+
+    @if (isSubmitted)
+    {
+        <div style="background:#eafaf1; border:1px solid #2ecc71; border-radius:8px; padding:20px; margin-top:16px;">
+            <h4 style="color:#1a7a40; margin:0 0 8px;">Form Submitted Successfully!</h4>
+            <p style="margin:4px 0;">Name: <strong>@model.FirstName @model.LastName</strong></p>
+            <p style="margin:4px 0;">Email: <strong>@model.Email</strong></p>
+            <button @onclick="ResetForm"
+                    style="margin-top:12px; padding:8px 18px; background:#3498db;
+                               color:white; border:none; border-radius:6px; cursor:pointer;">
+                Submit Another
+            </button>
+        </div>
+    }
+    else
+    {
+        <EditForm Model="@model" OnValidSubmit="HandleSubmit">
+            <DataAnnotationsValidator />
+
+            <div style="margin-bottom:14px;">
+                <label>First Name *</label><br />
+                <InputText @bind-Value="model.FirstName"
+                           placeholder="Enter first name"
+                           style="width:100%; padding:9px; margin-top:4px;
+                                      border:1px solid #ccc; border-radius:6px;
+                                      font-size:14px; box-sizing:border-box;" />
+                <ValidationMessage For="@(() => model.FirstName)"
+                                   style="color:red; font-size:12px;" />
+            </div>
+
+            <div style="margin-bottom:14px;">
+                <label>Last Name *</label><br />
+                <InputText @bind-Value="model.LastName"
+                           placeholder="Enter last name"
+                           style="width:100%; padding:9px; margin-top:4px;
+                                      border:1px solid #ccc; border-radius:6px;
+                                      font-size:14px; box-sizing:border-box;" />
+                <ValidationMessage For="@(() => model.LastName)"
+                                   style="color:red; font-size:12px;" />
+            </div>
+
+            <div style="margin-bottom:14px;">
+                <label>Email *</label><br />
+                <InputText @bind-Value="model.Email"
+                           placeholder="example@email.com"
+                           style="width:100%; padding:9px; margin-top:4px;
+                                      border:1px solid #ccc; border-radius:6px;
+                                      font-size:14px; box-sizing:border-box;" />
+                <ValidationMessage For="@(() => model.Email)"
+                                   style="color:red; font-size:12px;" />
+            </div>
+
+            <button type="submit"
+                    style="width:100%; padding:11px; background:#3498db;
+                               color:white; border:none; border-radius:7px;
+                               font-size:15px; cursor:pointer;">
+                Submit
+            </button>
+
+        </EditForm>
+    }
+
+</div>
+
+@code {
+
+    private FormModel model = new();
+    private bool isSubmitted = false;
+
+    private void HandleSubmit() => isSubmitted = true;
+
+    private void ResetForm()
+    {
+        model = new FormModel();
+        isSubmitted = false;
+    }
+
+    public class FormModel
+    {
+        [Required(ErrorMessage = "First name is required.")]
+        public string FirstName { get; set; } = string.Empty;
+
+        [Required(ErrorMessage = "Last name is required.")]
+        public string LastName { get; set; } = string.Empty;
+
+        [Required(ErrorMessage = "Email is required.")]
+        [EmailAddress(ErrorMessage = "Enter a valid email.")]
+        public string Email { get; set; } = string.Empty;
+    }
+}
