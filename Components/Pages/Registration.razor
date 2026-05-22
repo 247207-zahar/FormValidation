@@ -14,7 +14,7 @@
             <p style="margin:4px 0;">Email: <strong>@model.Email</strong></p>
             <button @onclick="ResetForm"
                     style="margin-top:12px; padding:8px 18px; background:#3498db;
-                               color:white; border:none; border-radius:6px; cursor:pointer;">
+                                   color:white; border:none; border-radius:6px; cursor:pointer;">
                 Submit Another
             </button>
         </div>
@@ -29,8 +29,8 @@
                 <InputText @bind-Value="model.FirstName"
                            placeholder="Enter first name"
                            style="width:100%; padding:9px; margin-top:4px;
-                                      border:1px solid #ccc; border-radius:6px;
-                                      font-size:14px; box-sizing:border-box;" />
+                                          border:1px solid #ccc; border-radius:6px;
+                                          font-size:14px; box-sizing:border-box;" />
                 <ValidationMessage For="@(() => model.FirstName)"
                                    style="color:red; font-size:12px;" />
             </div>
@@ -40,8 +40,8 @@
                 <InputText @bind-Value="model.LastName"
                            placeholder="Enter last name"
                            style="width:100%; padding:9px; margin-top:4px;
-                                      border:1px solid #ccc; border-radius:6px;
-                                      font-size:14px; box-sizing:border-box;" />
+                                          border:1px solid #ccc; border-radius:6px;
+                                          font-size:14px; box-sizing:border-box;" />
                 <ValidationMessage For="@(() => model.LastName)"
                                    style="color:red; font-size:12px;" />
             </div>
@@ -51,16 +51,16 @@
                 <InputText @bind-Value="model.Email"
                            placeholder="example@email.com"
                            style="width:100%; padding:9px; margin-top:4px;
-                                      border:1px solid #ccc; border-radius:6px;
-                                      font-size:14px; box-sizing:border-box;" />
+                                          border:1px solid #ccc; border-radius:6px;
+                                          font-size:14px; box-sizing:border-box;" />
                 <ValidationMessage For="@(() => model.Email)"
                                    style="color:red; font-size:12px;" />
             </div>
 
             <button type="submit"
                     style="width:100%; padding:11px; background:#3498db;
-                               color:white; border:none; border-radius:7px;
-                               font-size:15px; cursor:pointer;">
+                                   color:white; border:none; border-radius:7px;
+                                   font-size:15px; cursor:pointer;">
                 Submit
             </button>
 
